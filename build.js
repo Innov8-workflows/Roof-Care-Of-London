@@ -119,12 +119,12 @@ const COMBOS = [
     paras: a => [
       `Finding a roofing contractor in ${a.name} you can actually trust shouldn’t be hard. We’re Roof Care of London Ltd — a 10-strong local team led by James Smith, with ${YEARS} years’ experience on London roofs and £5 million public liability insurance on every job. No pressure selling, no vague day rates: a free survey, a written fixed quote, and workmanship we’re happy to be judged on.`,
       `As full-service roofing contractors we handle everything above your gutters and plenty below them: pitched roof repairs and complete re-roofs, flat roof repair and replacement, leadwork and flashings, chimney repairs and repointing, fascias, soffits and guttering, plus rendering, external painting and garden walls. One contractor, one point of contact, one standard of finish across ${a.name}.`,
-      `Check our reviews on Checkatrade and MyBuilder, then call for a free, no-obligation quote — we’re usually able to survey ${a.name} properties within days.`,
+      `Check our reviews on Checkatrade and MyBuilder, then call for a free, no-obligation quote for your home. We’re usually able to survey ${a.name} properties within days.`,
     ],
-    bullets: ['All roofing work — pitched, flat, heritage','Chimneys, leadwork, fascias and guttering','Free surveys and fixed written quotes','£5m public liability insurance','10-strong team, 20 years’ experience','Reviewed on Checkatrade and MyBuilder'],
+    bullets: ['All roofing work — pitched, flat, heritage','Chimneys, leadwork, fascias and guttering','Free surveys and fixed written quotes for homeowners','£5m public liability insurance','10-strong team, 20 years’ experience','Reviewed on Checkatrade and MyBuilder'],
     faqs: a => [
       ['Are you insured and experienced?', `Yes — £5 million public liability insurance, a 10-strong team and ${YEARS} years of London roofing behind every job in ${a.name}.`],
-      ['Do you charge for quotes?', 'Never. Surveys and written quotations are free and without obligation, and we won’t chase you with sales calls afterwards.'],
+      ['Do you charge for quotes?', 'Not if you own the property. For homeowners, surveys and written quotations are free and without obligation, and we won’t chase you with sales calls afterwards. If you don’t own the property, for example you’re buying it, renting it or asking on someone else’s behalf, a call-out fee applies for the visit, and we’ll confirm it with you before anything is booked.'],
       [`Which areas near ${a.name} do you cover?`, `All of the surrounding neighbourhoods — see the areas list below, or call us: if you’re anywhere in South West or Central London, we cover you.`],
     ],
   },
@@ -184,7 +184,8 @@ const FAQS = [
   ['How much experience does Roof Care of London have?', `We’ve been roofing across London for ${YEARS} years. The company is led by James Smith and run by a 10-strong team of experienced roofers, so jobs are never handed to subcontractors you’ve never met.`],
   ['Are you insured?', 'Yes — we carry £5 million public liability insurance, and we’re happy to show you the certificate before work starts.'],
   ['Which areas do you cover?', 'South West and Central London: Wimbledon, Streatham, Wandsworth, Balham, Battersea, Dulwich, Lewisham, Clapham, Putney, Fulham, Chelsea, Kensington, Knightsbridge, Mayfair, Westminster, Paddington, Camden, Kilburn, Chiswick, Hammersmith, Vauxhall, Southwark and Brixton — and if you’re just outside those, call us anyway.'],
-  ['Do you charge for quotes or surveys?', 'No. Surveys and written quotations are always free and without obligation, whether it’s a single slipped tile or a complete re-roof.'],
+  ['Do you charge for quotes or surveys?', 'Not if you own the property. For homeowners, surveys and written quotations are always free and without obligation, whether it’s a single slipped tile or a complete re-roof. If you don’t own the property, for example you’re buying it, renting it or asking on someone else’s behalf, a call-out fee applies for the visit, and we’ll confirm it with you before anything is booked.'],
+  ['I’m buying a property. Can you look at the roof before I complete?', 'Yes. We can visit and give you a written quote before you complete, so you know what the roof needs. As you don’t own the property yet, a call-out fee applies for the visit, and we’ll confirm it with you when you book.'],
   ['What roofing services do you offer?', 'Everything: new roofs, roof repairs, pitched and flat roofing, full re-roofs, leadwork and flashings, chimney repairs, fascias, soffits and guttering, external painting and rendering, and brickwork including garden walls. No job too big, no job too small.'],
   ['How quickly can you attend a leak?', 'For urgent leaks we prioritise making the roof safe — usually within days. The permanent repair is then scheduled as soon as materials and weather allow.'],
   ['How long does a full re-roof take?', 'A typical London terraced house takes one to two weeks including scaffolding up and down. We’ll give you an honest programme with your quote, and the house stays weathertight throughout.'],
@@ -242,6 +243,8 @@ a{color:var(--blue-deeper)}
 .side-card .btn{width:100%;margin-top:12px}
 .side-card .tel{display:block;text-align:center;font-family:'Barlow',sans-serif;font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;margin-top:14px}
 .side-note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:8px}
+.quote-policy{margin:18px 0 4px;padding:14px 16px;border-left:3px solid var(--blue);background:var(--paper);border-radius:var(--radius-sm);font-size:.94rem;color:var(--muted)}
+.quote-policy strong{color:var(--ink)}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .photos img{border-radius:var(--radius-sm);aspect-ratio:4/3;object-fit:cover;width:100%}
 .faq{max-width:760px}
@@ -324,11 +327,11 @@ function nav(d) {
 </div></header>`;
 }
 
-const trustline = `<div class="trustline"><span><b>${YEARS} Years’</b>&nbsp;Experience</span><span><b>£5m</b>&nbsp;Public Liability Insurance</span><span><b>10-Strong</b>&nbsp;Local Team</span><span>Free No-Obligation Quotes</span></div>`;
+const trustline = `<div class="trustline"><span><b>${YEARS} Years’</b>&nbsp;Experience</span><span><b>£5m</b>&nbsp;Public Liability Insurance</span><span><b>10-Strong</b>&nbsp;Local Team</span><span>Free Quotes for Homeowners</span></div>`;
 
 function ctaBand(d, areaName) {
   const where = areaName ? ` in ${areaName}` : '';
-  return `<section class="cta-band"><h2>Need a roofer${esc(where)} you can rely on?</h2><p>Free survey, fixed written quote, and a team that turns up. Call, WhatsApp or send us a message.</p><div class="hero-actions"><a class="btn btn-primary" href="tel:${LANDLINE_INTL}">Call ${LANDLINE}</a><a class="btn btn-ghost" href="${P(d)}contact/">Request a quote</a></div></section>`;
+  return `<section class="cta-band"><h2>Need a roofer${esc(where)} you can rely on?</h2><p>Free survey and fixed written quote for homeowners, and a team that turns up. Call, WhatsApp or send us a message.</p><div class="hero-actions"><a class="btn btn-primary" href="tel:${LANDLINE_INTL}">Call ${LANDLINE}</a><a class="btn btn-ghost" href="${P(d)}contact/">Request a quote</a></div></section>`;
 }
 
 function footer(d) {
@@ -454,7 +457,7 @@ function pageHero(d, { crumb, h1, lead }) {
 </div></section>${trustline}`;
 }
 
-const sideCard = d => `<aside class="side-card"><h3>Free survey &amp; quote</h3><p>Tell us what the roof’s doing and we’ll take a look — free, no obligation, no pressure.</p><a class="btn btn-dark" href="${P(d)}contact/">Request a quote</a><a class="tel" href="tel:${LANDLINE_INTL}">${LANDLINE}</a><p class="side-note">or ${LANDLINE} · ${EMAIL}</p></aside>`;
+const sideCard = d => `<aside class="side-card"><h3>Free survey and quote</h3><p>Tell us what the roof’s doing and we’ll take a look. Free for homeowners, no obligation, no pressure.</p><a class="btn btn-dark" href="${P(d)}contact/">Request a quote</a><a class="tel" href="tel:${LANDLINE_INTL}">${LANDLINE}</a><p class="side-note">or ${LANDLINE} · ${EMAIL}</p></aside>`;
 
 const photosBlock = d => `<div class="photos"><img src="${P(d)}assets/work-1.jpg" alt="Completed roofing work in London" loading="lazy"><img src="${P(d)}assets/work-2.jpg" alt="Roof repair by Roof Care of London" loading="lazy"><img src="${P(d)}assets/work-3.jpg" alt="Finished roof in South West London" loading="lazy"></div>`;
 
@@ -581,7 +584,7 @@ function aboutPage() {
         <p>Roof Care of London Ltd is led by founder James Smith, who has spent ${YEARS} years working on London’s roofs — from Victorian terraces in Battersea and Clapham to listed properties in Kensington, Chelsea and Westminster. James still leads projects personally, which is why the standard doesn’t slip between the quote and the finished roof.</p>
         <p>The team behind him is 10 strong: experienced roofers, leadworkers and bricklayers who’ve worked together for years. We don’t hand your job to unknown subcontractors, and we don’t disappear when the deposit clears. Every project carries £5 million public liability insurance and a workmanship guarantee.</p>
         <p>We’re based at ${ADDRESS.street}, London ${ADDRESS.postcode} — in the heart of the area we serve. Our reviews on Checkatrade and MyBuilder say more than we ever could: honest pricing, tidy sites, and roofs that stay fixed.</p>
-        <ul class="checks"><li><span class="tk">✓</span><span>${YEARS} years’ roofing experience</span></li><li><span class="tk">✓</span><span>10-strong team — no unknown subcontractors</span></li><li><span class="tk">✓</span><span>£5 million public liability insurance</span></li><li><span class="tk">✓</span><span>Free surveys and fixed written quotes</span></li><li><span class="tk">✓</span><span>Reviewed on Checkatrade and MyBuilder</span></li></ul>
+        <ul class="checks"><li><span class="tk">✓</span><span>${YEARS} years’ roofing experience</span></li><li><span class="tk">✓</span><span>10-strong team — no unknown subcontractors</span></li><li><span class="tk">✓</span><span>£5 million public liability insurance</span></li><li><span class="tk">✓</span><span>Free surveys and fixed written quotes for homeowners</span></li><li><span class="tk">✓</span><span>Reviewed on Checkatrade and MyBuilder</span></li></ul>
       </div><div><img src="../assets/team.jpg" alt="The Roof Care of London team" style="border-radius:var(--radius);box-shadow:var(--shadow-lg)"><div style="margin-top:16px">${sideCard(d)}</div></div></div></section>
       <section class="sec sec-alt"><div class="wrap"><h2>Recent work</h2>${photosBlock(d)}</div></section>`
     + ctaBand(d) + bizSchema() + footer(d);
@@ -596,7 +599,8 @@ function contactPage() {
     + `<section class="sec"><div class="wrap grid2"><div>
         <h2>Talk to a roofer, not a call centre</h2>
         <p>Call us on <a href="tel:${LANDLINE_INTL}"><b>${LANDLINE}</b></a> and you’ll get straight through to the team. Prefer mobile or WhatsApp? We’re on <a href="tel:${MOBILE_INTL}"><b>${MOBILE}</b></a>. Email works too: <a href="mailto:${EMAIL}"><b>${EMAIL}</b></a>.</p>
-        <p>We’re based at ${ADDRESS.street}, London ${ADDRESS.postcode}, and cover the whole of South West and Central London. Surveys are free and quotes are fixed and in writing — no estimates that drift.</p>
+        <p>We’re based at ${ADDRESS.street}, London ${ADDRESS.postcode}, and cover the whole of South West and Central London. For homeowners, surveys are free and quotes are fixed and in writing, with no estimates that drift.</p>
+        <p class="quote-policy"><strong>Not the owner?</strong> If you don’t own the property, for example you’re buying it, renting it or asking on someone else’s behalf, a call-out fee applies for the visit, and we’ll confirm it with you before anything is booked.</p>
         <ul class="checks"><li><span class="tk">✓</span><span>Office: ${LANDLINE}</span></li><li><span class="tk">✓</span><span>Mobile / WhatsApp: ${MOBILE}</span></li><li><span class="tk">✓</span><span>Email: ${EMAIL}</span></li><li><span class="tk">✓</span><span>${ADDRESS.street}, London ${ADDRESS.postcode}</span></li></ul>
         <div class="hero-actions" style="justify-content:flex-start;margin-top:22px"><a class="btn btn-dark" href="tel:${LANDLINE_INTL}">Call ${LANDLINE}</a><a class="btn btn-primary" href="https://wa.me/447877533880?text=Hi%20Roof%20Care%20of%20London%2C%20I%20found%20you%20through%20your%20website%20%E2%80%94%20I'd%20like%20a%20quote." target="_blank" rel="noopener">WhatsApp us</a></div>
       </div><div><img src="../assets/hero.jpg" alt="Roof Care of London at work" style="border-radius:var(--radius);box-shadow:var(--shadow-lg)"></div></div></section>`

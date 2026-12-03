@@ -41,6 +41,8 @@ a{color:var(--blue-deeper)}
 .side-card .btn{width:100%;margin-top:12px}
 .side-card .tel{display:block;text-align:center;font-family:'Barlow',sans-serif;font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;margin-top:14px}
 .side-note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:8px}
+.quote-policy{margin:18px 0 4px;padding:14px 16px;border-left:3px solid var(--blue);background:var(--paper);border-radius:var(--radius-sm);font-size:.94rem;color:var(--muted)}
+.quote-policy strong{color:var(--ink)}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .photos img{border-radius:var(--radius-sm);aspect-ratio:4/3;object-fit:cover;width:100%}
 .faq{max-width:760px}
